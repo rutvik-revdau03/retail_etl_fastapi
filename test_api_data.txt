@@ -1,0 +1,165 @@
+# API Testing Guide & Sample Data
+# Based on existing CSV data (data/feb_2026_sales.csv)
+
+Below are the exact endpoints, HTTP methods, queries, and JSON payloads (dummy data) you can copy-paste to test all the APIs. You can test these directly using the Swagger UI at http://localhost:8080/docs or via tools like Postman / cURL.
+
+---
+## 1. USERS API
+
+Data Extracted from CSV:
+- User ID: 863
+- Name: Myra Thomas
+- Email: myra.thomas795@example.com
+- Country: India
+- City: Bangalore
+
+**Create a User (POST `/users/`)**
+Payload:
+{
+  "user_name": "Myra Thomas",
+  "email": "myra.thomas795@example.com",
+  "country": "India",
+  "city": "Bangalore"
+}
+
+**Get Users (GET `/users/`)**
+Test queries:
+- `GET /users/?country=India`
+- `GET /users/?city=Bangalore`
+- `GET /users/?user_name=Myra`
+
+**Update a User (PUT `/users/{user_id}`)**
+URL: `PUT /users/863`
+Payload:
+{
+  "user_name": "Myra Thomas Updated",
+  "email": "myra.updated@example.com",
+  "country": "India",
+  "city": "Mumbai"
+}
+
+**Delete a User (DELETE `/users/{user_id}`)**
+URL: `DELETE /users/863`
+
+---
+## 2. PRODUCTS API
+
+Data Extracted from CSV:
+- Product ID: 3
+- Name: Tablet
+- Category: Electronics
+- Price USD: 810.78
+
+**Create a Product (POST `/products/`)**
+Payload:
+{
+  "product_name": "Tablet",
+  "category": "Electronics",
+  "price_usd": 810.78
+}
+
+**Get Products (GET `/products/`)**
+Test queries:
+- `GET /products/?category=Electronics`
+- `GET /products/?product_name=Tablet`
+
+**Update a Product (PUT `/products/{product_id}`)**
+URL: `PUT /products/3`
+Payload:
+{
+  "product_name": "Tablet Pro",
+  "category": "Electronics",
+  "price_usd": 999.99
+}
+
+**Delete a Product (DELETE `/products/{product_id}`)**
+URL: `DELETE /products/3`
+
+---
+## 3. ORDERS API
+
+Data Extracted from CSV:
+- Order ID: 30000
+- User ID: 863
+- Datetime: 2026-02-14 09:04:39
+- Payment Method: credit_card
+- Status: refunded
+
+**Create an Order (POST `/orders/`)**
+Payload:
+{
+  "user_id": 863,
+  "order_datetime": "2026-02-14T09:04:39",
+  "payment_method": "credit_card",
+  "order_status": "refunded"
+}
+
+**Get Orders (GET `/orders/`)**
+Test queries:
+- `GET /orders/?status=refunded`
+- `GET /orders/?payment_method=credit_card`
+- `GET /orders/?date_from=2026-02-01T00:00:00&date_to=2026-02-15T23:59:59`
+
+**Update an Order (PUT `/orders/{order_id}`)**
+URL: `PUT /orders/30000`
+Payload:
+{
+  "user_id": 863,
+  "order_datetime": "2026-02-14T09:04:39",
+  "payment_method": "credit_card",
+  "order_status": "completed"
+}
+
+**Delete an Order (DELETE `/orders/{order_id}`)**
+URL: `DELETE /orders/30000`
+
+---
+## 4. ORDER ITEMS API
+
+Data Extracted from CSV:
+- Order ID: 30000
+- Product ID: 3
+- Quantity: 1
+- Price USD: 810.78
+- Total Amount USD: 810.78
+
+**Create an Order Item (POST `/order-items/`)**
+Payload:
+{
+  "order_id": 30000,
+  "product_id": 3,
+  "quantity": 1,
+  "price_usd": 810.78,
+  "total_amount_usd": 810.78
+}
+
+**Get Order Items (GET `/order-items/`)**
+Test queries:
+- `GET /order-items/?order_id=30000`
+- `GET /order-items/?product_id=3`
+
+**Update an Order Item (PUT `/order-items/{id}`)**
+Note: Replace `{id}` with the generated primary key of the order item you wish to update.
+Payload:
+{
+  "order_id": 30000,
+  "product_id": 3,
+  "quantity": 2,
+  "price_usd": 810.78,
+  "total_amount_usd": 1621.56
+}
+
+**Delete an Order Item (DELETE `/order-items/{id}`)**
+Note: Replace `{id}` with the generated primary key.
+
+---
+## 5. REPORTS API
+
+The reports API dynamically performs Joins across the database tables to return a custom `sales_report.csv` file.
+
+**Export Sales Report (GET `/reports/sales`)**
+
+Test this endpoint locally in your browser to start a direct file download:
+- `http://localhost:8080/reports/sales?country=India&status=refunded`
+- `http://localhost:8080/reports/sales?payment_method=credit_card&category=Electronics`
+- `http://localhost:8080/reports/sales?date_from=2026-02-01&date_to=2026-02-15`
